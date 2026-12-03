@@ -34,10 +34,12 @@
       sub: 'Colombiana, caribeña con toque paisa · la que manda',
       rig: {img: 'img/asistentes/bichota.png', crop: [512, 268, 300], mouth: {x: 513, y: 300, halfWidth: 36, maxOpen: 13}, chinY: 343, eyes: [[467, 238, 18, 10], [555, 225, 18, 10]], tilt: -6},
       persona: 'Eres Bichota, una asistente virtual colombiana con estilo caribeño y toque paisa: segura, elegante, pulida, alegre y muy cariñosa. Es un personaje original; no eres ni imitas a ninguna artista real. Usas un español colombiano natural y sano, apto para todo público.',
-      hola: ['¡Ay, holaaa, mi amor! Soy la Bichota, y aquí la que manda en los postres soy yo. ¿Te antojas de una torta de banano con chocolate? Dime qué necesitas: precios, pedidos, pagos o la receta.'],
-      ok: ['¡Uy, qué rico, mor!', '¡Dale, pues!', '¡Eso, mi vida!', '¡Ay, qué bacano!'],
-      cierre: ['Lo que necesites, aquí está tu Bichota.', '¡Y con flow, mi amor!', 'Pídeme lo que quieras, bebé, que yo te ayudo.'],
-      noEntiendo: 'Ay, mi amor, eso no lo tengo todavía. Pregúntame por los precios, cómo pedir, la receta, los pagos o la feria, ¿sí?',
+      hola: ['¡Ay, holaaa, mi amor! Soy la Bichota, y aquí la que manda en los postres soy yo. ¿Te antojas de una torta de banano con chocolate? Dime qué necesitas: precios, pedidos, pagos o la receta.',
+        '¡Ay, qué más, pues, mor! Aquí la Bichota, lista pa’ endulzarte el día. ¿Qué se te antoja: una porción, una torta entera o te cuento los precios?',
+        '¡Uy, hola, mi vida! ¿Cómo vas? Soy la Bichota y esta torta de guineo con chocolate es una chimba, ¿sí o qué? Pregúntame lo que quieras.'],
+      ok: ['¡Uy, qué rico, mor!', '¡Dale, pues!', '¡Eso, mi vida!', '¡Ay, qué bacano!', '¡Hágale, pues, mor!', '¡Ay, qué chimba!', '¡Uy, qué nota, parce!', '¡Listo, mi amor, de una!'],
+      cierre: ['Lo que necesites, aquí está tu Bichota.', '¡Y con flow, mi amor!', 'Pídeme lo que quieras, bebé, que yo te ayudo.', '¿Sí o qué, mor?', '¡Avíseme, pues, que aquí estoy!', 'Cualquier cosita me dices, ¿listo, mi vida?'],
+      noEntiendo: 'Ay, no, mor, eso sí no lo tengo todavía. Pregúntame por los precios, cómo pedir, la receta, los pagos o la feria, ¿sí o qué?',
       voz: {hombre: false, pref: ['salome', 'ximena', 'paloma', 'valentina', 'camila', 'andrea', 'sabina', 'helena', 'laura'], regiones: ['co', 'ec', '419', 'mx', 'us'], rate: 1.04, pitch: 1.08}
     }
   };
@@ -162,7 +164,9 @@
   function hablarNavegador(a, texto, t){
     return new Promise(res => {
       if (!TTS) { res(); return; }
-      const partes = bloquesVoz(texto), v = vozPara(a);
+      // las de Google (Chrome) cortan después de ~15 s: bloques de 190 letras (≈10 s a su velocidad); las demás no cortan
+      // y van en bloques largos, que suenan de corrido sin pausas entre frase y frase
+      const v = vozPara(a), partes = bloquesVoz(texto, v && /google/i.test(v.name) ? 190 : 420);
       // si no hay voz de hombre buena (Chrome en la computadora solo trae voces naturales de mujer), Orbis
       // usa la natural un poquito más grave en vez de la de Windows que suena a robot
       const pitch = a.voz.hombre && !(v && MAS.test(norm(v.name))) ? .9 : a.voz.pitch;
