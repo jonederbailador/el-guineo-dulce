@@ -336,7 +336,9 @@ html[data-tema="oscuro"] .regalo-mini, html[data-tema="oscuro"] .linea-regalo b 
 .afiches .afiche span { position: absolute; left: 10px; bottom: 10px; background: var(--oro); color: var(--chocolate); font: 800 .85rem 'Outfit', sans-serif; padding: .2rem .6rem; border-radius: 999px; box-shadow: var(--sombra-sm); }
 .producto .sello-panelada img, .linea-regalo img { object-fit: cover !important; object-position: 50% 58% !important; border-radius: 50%; background: #fff; }
 .regalo-mini { white-space: nowrap; }
-@media (max-width: 767px) { .promo-foto.afiches { max-width: 460px; margin: 0 auto 1.4rem; width: 100%; } }
+@media (max-width: 767px) { .promo-panelada { grid-template-columns: minmax(0, 1fr); } .promo-foto.afiches { max-width: 460px; margin: 0 auto 1.4rem; width: 100%; } }
+/* en el celular nada se sale por los lados */
+@media (max-width: 575px) { .row.g-5 { --bs-gutter-x: 1.5rem; } }
 
 /* ===== equipo: docente tutor y estudiantes con foto ===== */
 #equipo .integrante { background: rgba(255, 255, 255, .06); border: 1px solid rgba(167, 139, 250, .35); transition: transform .3s ease, box-shadow .3s ease; }
