@@ -10,11 +10,11 @@ window.GUINEO_CONFIG = {
   DUENO: 'Máster Jonathan Arana',
   /* Número de WhatsApp en formato internacional SIN "+", por ejemplo Ecuador: '593991234567'.
      Mientras esté vacío, el pedido se arma y se puede copiar, pero el botón avisa que falta el número. */
-  WHATSAPP_NUMBER: '593979397893',
+  WHATSAPP_NUMBER: '593969397893',
   /* WhatsApp al que se envía el REPORTE DE VENTAS (el del dueño). Vacío = el mismo de arriba. */
   REPORTE_WHATSAPP: '',
   /* Regalo: por cada porción (de $1,00 o de $1,25) va una botellita de panelada gratis. */
-  REGALO: {nombre: 'Panelada', foto: 'img/productos/panelada-botella.jpeg', con: ['porcion', 'cobertura'],
+  REGALO: {nombre: 'Panelada', foto: 'img/productos/panelada-botella.jpeg', con: ['porcion', 'cobertura', 'porcion_higos', 'cobertura_higos', 'porcion_arandanos', 'cobertura_arandanos'],
     texto: 'Por cada porción, de $1,00 o de $1,25, te regalamos una botellita de panelada bien fría: la bebida de panela de toda la vida, perfecta con la torta de banano.'},
   /* Precios reales (confirmados por el emprendimiento). */
   PRODUCTOS: {
@@ -37,8 +37,56 @@ window.GUINEO_CONFIG = {
       id: 'entera_banada', nombre: 'Torta entera bañada en chocolate', corto: 'Molde 23 × 13 cm · unas 10 porciones',
       precio: 11.00, foto: 'img/productos/torta-banano-chispas-cobertura.jpeg', etiqueta: 'Para celebrar',
       detalle: ['Toda la torta bañada en chocolate', 'Chispas de chocolate por dentro', 'Pídela con un día de anticipación']
+    },
+    /* sabor HIGOS (mismos precios) */
+    porcion_higos: {
+      id: 'porcion_higos', sabor: 'higos', nombre: 'Porción de torta de banano con higos', corto: 'Con higos frescos encima',
+      precio: 1.00, foto: 'img/productos/torta-banano-higos.jpg', etiqueta: '¡Nuevo sabor!',
+      detalle: ['Banano maduro y higos', 'Horneada artesanalmente', 'Porción individual']
+    },
+    cobertura_higos: {
+      id: 'cobertura_higos', sabor: 'higos', nombre: 'Porción de banano con higos y chocolate', corto: 'Con higos y cobertura de chocolate',
+      precio: 1.25, foto: 'img/productos/torta-banano-higos.jpg', etiqueta: 'Con chocolate',
+      detalle: ['Higos y cobertura de chocolate', 'Banano maduro', 'Ideal con café']
+    },
+    entera_higos: {
+      id: 'entera_higos', sabor: 'higos', nombre: 'Torta entera de banano con higos', corto: 'Molde 23 × 13 cm · unas 10 porciones',
+      precio: 9.00, foto: 'img/productos/torta-banano-higos.jpg', etiqueta: 'Para compartir',
+      detalle: ['Molde completo de 23 × 13 × 8 cm', 'Con higos, sin baño de chocolate', 'Pídela con un día de anticipación']
+    },
+    entera_banada_higos: {
+      id: 'entera_banada_higos', sabor: 'higos', nombre: 'Torta entera de banano con higos y chocolate', corto: 'Molde 23 × 13 cm · unas 10 porciones',
+      precio: 11.00, foto: 'img/productos/torta-banano-higos.jpg', etiqueta: 'Para celebrar',
+      detalle: ['Con higos y bañada en chocolate', 'Banano maduro', 'Pídela con un día de anticipación']
+    },
+    /* sabor ARÁNDANOS (mismos precios) */
+    porcion_arandanos: {
+      id: 'porcion_arandanos', sabor: 'arandanos', nombre: 'Porción de torta de banano con arándanos', corto: 'Con arándanos por dentro',
+      precio: 1.00, foto: 'img/productos/torta-banano-arandanos.jpg', etiqueta: '¡Nuevo sabor!',
+      detalle: ['Banano maduro y arándanos', 'Horneada artesanalmente', 'Porción individual']
+    },
+    cobertura_arandanos: {
+      id: 'cobertura_arandanos', sabor: 'arandanos', nombre: 'Porción de banano con arándanos y chocolate', corto: 'Con arándanos y cobertura de chocolate',
+      precio: 1.25, foto: 'img/productos/torta-banano-arandanos.jpg', etiqueta: 'Con chocolate',
+      detalle: ['Arándanos y cobertura de chocolate', 'Banano maduro', 'Ideal con café']
+    },
+    entera_arandanos: {
+      id: 'entera_arandanos', sabor: 'arandanos', nombre: 'Torta entera de banano con arándanos', corto: 'Molde 23 × 13 cm · unas 10 porciones',
+      precio: 9.00, foto: 'img/productos/torta-banano-arandanos.jpg', etiqueta: 'Para compartir',
+      detalle: ['Molde completo de 23 × 13 × 8 cm', 'Con arándanos, sin baño de chocolate', 'Pídela con un día de anticipación']
+    },
+    entera_banada_arandanos: {
+      id: 'entera_banada_arandanos', sabor: 'arandanos', nombre: 'Torta entera de banano con arándanos y chocolate', corto: 'Molde 23 × 13 cm · unas 10 porciones',
+      precio: 11.00, foto: 'img/productos/torta-banano-arandanos.jpg', etiqueta: 'Para celebrar',
+      detalle: ['Con arándanos y bañada en chocolate', 'Banano maduro', 'Pídela con un día de anticipación']
     }
   },
+  /* sabores del catálogo (botones encima de los productos); los productos sin «sabor» son de chocolate */
+  SABORES: [
+    {id: 'chocolate', nombre: 'Chocolate', icono: '🍫'},
+    {id: 'higos', nombre: 'Higos', icono: '🟣'},
+    {id: 'arandanos', nombre: 'Arándanos', icono: '🫐'},
+  ],
   /* Datos de la feria (también se pueden editar en la página con «Editar datos»). */
   FERIA: { fecha: 'Jueves 3 de diciembre de 2026', horario: 'Desde las 2:00 p. m.', stand: 'Por confirmar' },
   /* Pago con Deuna: guarda la imagen del QR en img/qr-deuna.png, escribe aquí qr: 'img/qr-deuna.png'

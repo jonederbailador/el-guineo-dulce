@@ -28,16 +28,30 @@
   const REGALO = CFG.REGALO || null, conRegalo = id => !!REGALO && REGALO.con.includes(id);
   const paneladas = items => items.reduce((s, i) => s + (conRegalo(i.id) ? i.q : 0), 0);
   const sello = `<span class="sello-panelada"><img src="${REGALO ? esc(REGALO.foto) : ''}" alt=""><b>+ Panelada<br>gratis</b></span>`;
-  $('#catalogoProductos').innerHTML = productos.map(p => `
+  // sabores: botones «Chocolate · Higos · Arándanos» encima del catálogo y del carrito (mismos precios en todos)
+  const SABORES = CFG.SABORES || [{id: 'chocolate', nombre: 'Chocolate', icono: '🍫'}];
+  const saborDe = p => p.sabor || 'chocolate';
+  let saborVisto = 'chocolate';
+  const botonesSabor = donde => SABORES.length < 2 ? '' : `<div class="sabores" role="tablist" aria-label="Sabores">${SABORES.map(s =>
+    `<button type="button" class="sabor${s.id === saborVisto ? ' activo' : ''}" role="tab" aria-selected="${s.id === saborVisto}" data-sabor="${s.id}" data-donde="${donde}"><span aria-hidden="true">${s.icono || ''}</span> ${esc(s.nombre)}</button>`).join('')}</div>`;
+  function pintarCatalogo(){
+    const lista = productos.filter(p => saborDe(p) === saborVisto);
+    $('#catalogoSabores').innerHTML = botonesSabor('catalogo');
+    $('#catalogoProductos').innerHTML = lista.map(p => `
     <div class="col-md-6 col-xl-3"><article class="tarjeta producto">
       <div class="foto"><img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy"><span class="etiqueta">${esc(p.etiqueta)}</span>${conRegalo(p.id) ? sello : ''}</div>
       <div class="cuerpo"><h3 class="h5 mb-1">${esc(p.nombre)}</h3><div class="precio">${usd(p.precio)}</div><small class="text-muted-suave">${esc(p.corto)}</small>
         <ul>${p.detalle.map(d => `<li><i class="bi bi-check2-circle"></i>${esc(d)}</li>`).join('')}</ul>
         <button class="btn btn-oro mt-auto" type="button" data-agregar="${p.id}"><i class="bi bi-cart-plus"></i> Agregar al pedido</button></div>
     </article></div>`).join('');
-  $('#miniProductos').innerHTML = productos.map(p => `
+    $('#miniProductos').innerHTML = botonesSabor('mini') + lista.map(p => `
     <div class="mini-producto"><img src="${esc(p.foto)}" alt=""><div class="flex-fill"><h4>${esc(p.nombre)}</h4><span class="precio">${usd(p.precio)}</span>${conRegalo(p.id) ? ' <small class="regalo-mini"><i class="bi bi-gift-fill"></i> + panelada</small>' : ''}</div>
     <button class="btn btn-sm btn-neon" type="button" data-agregar="${p.id}"><i class="bi bi-plus-lg"></i> Agregar</button></div>`).join('');
+  }
+  if (!$('#catalogoSabores')) $('#catalogoProductos').insertAdjacentHTML('beforebegin', '<div id="catalogoSabores"></div>');
+  pintarCatalogo();
+  document.addEventListener('click', e => { const b = e.target.closest('[data-sabor]'); if (!b) return; verSabor(b.dataset.sabor); });
+  function verSabor(id){ if (!SABORES.some(s => s.id === id)) return; saborVisto = id; pintarCatalogo(); }
 
   /* ---------- carrito ---------- */
   const carrito = {};

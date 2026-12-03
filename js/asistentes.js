@@ -226,9 +226,12 @@
   }
   function productoDe(n){
     const sinBano = /sin (cobertura|bano|banar|chocolate encima)/.test(n);
-    const bano = !sinBano && /(banad|cobertura|banar|con chocolate encima)/.test(n);
-    if (/(entera|completa|molde|toda la torta|torta grande|la torta)/.test(n) && !/porcion/.test(n)) return bano ? 'entera_banada' : 'entera';
-    if (bano) return 'cobertura';
+    // sabor: «de higos», «de arándanos»; si no dice nada, es el de chocolate de siempre
+    const sab = /(higo|higos)/.test(n) ? '_higos' : /(arandan)/.test(n) ? '_arandanos' : '';
+    const bano = !sinBano && /(banad|cobertura|banar|con chocolate encima)/.test(n) || (sab && !sinBano && /\bchocolate\b/.test(n));
+    if (/(entera|completa|molde|toda la torta|torta grande|la torta)/.test(n) && !/porcion/.test(n)) return (bano ? 'entera_banada' : 'entera') + sab;
+    if (bano) return 'cobertura' + sab;
+    if (sab) return 'porcion' + sab;
     if (/(porcion|pedazo|tajada|rebanada|torta|pastel|guineo|banano|dulce)/.test(n)) return 'porcion';
     return null;
   }
@@ -240,8 +243,8 @@
       .map(s => ({id: productoDe(s), q: Math.min(20, cantidadDe(s))})).filter(x => x.id);
   }
   const nombreDe = id => G().productos.find(p => p.id === id).nombre;
-  function listaProductos(){ return G().productos.map(p => `• ${p.nombre}: ${G().usd(p.precio)}`).join('\n'); }
-  function listaHablada(){ const ps = G().productos.map(p => `${p.nombre.toLowerCase()} a ${G().usd(p.precio)}`); return ps.slice(0, -1).join(', ') + ' y ' + ps[ps.length - 1]; }
+  function listaProductos(){ return G().productos.filter(p => !p.sabor).map(p => `• ${p.nombre}: ${G().usd(p.precio)}`).join('\n') + '\n' + SABORES_TXT; }
+  function listaHablada(){ const ps = G().productos.filter(p => !p.sabor).map(p => `${p.nombre.toLowerCase()} a ${G().usd(p.precio)}`); return ps.slice(0, -1).join(', ') + ' y ' + ps[ps.length - 1]; }
   function resumenCarrito(){ const t = G().totales(); return t.qty ? `${t.items.map(i => `${i.q} × ${i.nombre}`).join(', ')}${t.regalo ? `, más ${t.regalo === 1 ? 'una panelada' : t.regalo + ' paneladas'} de regalo` : ''}. Total: ${G().usd(t.total)}` : ''; }
   // el equipo del proyecto (js/config.js: EQUIPO, DOCENTES, CURSO)
   function equipoTexto(conNombres){
@@ -252,6 +255,7 @@
     const lista = nombres.length > 1 ? nombres.slice(0, -1).join(', ') + ' y ' + nombres[nombres.length - 1] : nombres.join('');
     return `El Guineo Dulce lo hacen ${est.length} estudiantes emprendedores de primero A de Desarrollo de Software del ISTAE${tutor}.${conNombres && est.length ? ` Son: ${lista}. Sus fotos están al final de la página.` : ''}`;
   }
+  const SABORES_TXT = 'Y también tenemos los sabores de higos y de arándanos, todos al mismo precio.';
   const REGALO_TXT ='Y por cada porción, de un dólar o de un dólar con veinticinco, te regalamos una botellita de panelada bien fría.';
   function feriaTexto(){ const f = window.GUINEO_FERIA ? window.GUINEO_FERIA() : {}; return `${String(f.fecha || 'el día que anuncie el ISTAE').replace(/^(lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo)/i, d => d.toLowerCase())}, ${String(f.horario || '').toLowerCase().replace(/\.\s*$/, '')}`; }
   const SI = /^(si|sii|claro|dale|de una|ok|okay|bueno|listo|confirmo|confirma|confirmalo|correcto|exacto|asi es|por favor|envialo|envia|enviar|enviemos|mandalo|manda|hazlo|perfecto|esta bien)\b/;
