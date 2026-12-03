@@ -70,6 +70,9 @@ window.GUINEO_CONFIG = {
     dedicatoria: {id: 'Ou2c2aj5Fcw', titulo: 'Ay, DiOs Mío! · KAROL G'},
     lista:       {id: 'xfdG6vwIGGU', titulo: 'Culpables · KAROL G, Anuel AA', lista: 'RDxfdG6vwIGGU'},
   },
+  /* Voz en vivo de Gemini en la página publicada (Puck para Orbis, Zephyr para la Bichota): dirección del servidor de
+     voz de Cloudflare (carpeta _voz_cloudflare). Vacío = en internet se usa la voz del navegador. */
+  VOZ_EN_VIVO: 'https://el-guineo-dulce-voz.voz-cloudflare.workers.dev/token',
   /* Docente tutor del proyecto */
   DOCENTES: [
     {nombre: 'MSc. Jonathan Arana', rol: 'Docente tutor del proyecto', foto: 'img/equipo/jonathan-arana.jpg'},

@@ -100,7 +100,10 @@
   // solo en esta computadora o en la red de la casa hay quien entregue el token (servidor.js u Orbis);
   // publicada en internet (GitHub Pages) no se intenta, así la primera frase no espera
   const EN_LOCAL = /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[::1\])/.test(location.hostname);
-  const live = {disponible: /^https?:$/.test(location.protocol) && EN_LOCAL ? null : false, sesiones: {}, conectando: {}};
+  // publicada en internet, el permiso lo da el servidor de voz de Cloudflare (config.js › VOZ_EN_VIVO), que guarda la clave
+  const VOZ_NUBE = (window.GUINEO_CONFIG && window.GUINEO_CONFIG.VOZ_EN_VIVO) || '';
+  const URL_TOKEN = EN_LOCAL ? '/api/live-token' : VOZ_NUBE;
+  const live = {disponible: /^https?:$/.test(location.protocol) && URL_TOKEN ? null : false, sesiones: {}, conectando: {}};
   function conectarLive(a){
     if (live.disponible === false) return Promise.resolve(null);
     if (live.sesiones[a.id]) return Promise.resolve(live.sesiones[a.id]);
@@ -109,7 +112,7 @@
   }
   async function abrirLive(a){
     try {
-      const r = await fetch('/api/live-token', {method: 'POST'});
+      const r = await fetch(URL_TOKEN, {method: 'POST', signal: AbortSignal.timeout ? AbortSignal.timeout(6000) : undefined});
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.token) throw new Error('sin token');
       const {GoogleGenAI, Modality} = await import('https://esm.run/@google/genai');
