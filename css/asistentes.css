@@ -96,3 +96,15 @@ html[data-tema="oscuro"] .asis-nota { color: #9d92c2; }
   .asis-cara { width: 52px; height: 52px; }
   .asis-panel { top: 150px; max-height: calc(100vh - 160px); }
 }
+
+/* reproductor de música de los asistentes (videos oficiales de YouTube) */
+.asis-musica { position: fixed; left: 14px; bottom: 14px; z-index: 1046; width: min(360px, calc(100vw - 28px)); border-radius: 16px; overflow: hidden;
+  background: #120b2e; border: 2px solid var(--asis-color, #ff4fa3); box-shadow: 0 14px 40px rgba(0,0,0,.45); animation: asisMusicaEntra .35s ease-out; }
+.asis-musica-barra { display: flex; align-items: center; gap: 8px; padding: 7px 10px; color: #fff; font-weight: 700; font-size: .9rem;
+  background: linear-gradient(90deg, var(--asis-color, #ff4fa3), #6d28d9); }
+.asis-musica-barra span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.asis-musica-barra button, .asis-musica-barra a { background: rgba(255,255,255,.18); border: 0; color: #fff; width: 32px; height: 32px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; }
+.asis-musica-barra button:hover, .asis-musica-barra a:hover { background: rgba(255,255,255,.32); }
+.asis-musica iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
+@keyframes asisMusicaEntra { from { transform: translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
