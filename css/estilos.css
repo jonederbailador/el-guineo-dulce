@@ -353,3 +353,16 @@ html[data-tema="oscuro"] .regalo-mini, html[data-tema="oscuro"] .linea-regalo b 
 .subtitulo-equipo { color: #fff; font: 800 1.25rem 'Outfit', sans-serif; margin: 0; }
 .subtitulo-equipo i { color: var(--oro-claro); }
 @media (max-width: 575px) { #equipo .docente { flex-direction: column; text-align: center; } #equipo .docente .text-start { text-align: center !important; } .foto-integrante { width: 92px; height: 92px; } }
+
+/* ============ la app: instalar y descargas ============ */
+.tarjeta-app { text-align: center; position: relative; transition: transform .25s ease, box-shadow .25s ease; }
+.tarjeta-app:hover { transform: translateY(-4px); }
+.tarjeta-app .icono-app { display: inline-flex; gap: .4rem; align-items: center; justify-content: center; width: 74px; height: 74px; border-radius: 22px; margin-bottom: 1rem; font-size: 1.8rem; color: #fff; background: linear-gradient(135deg, #7c3aed, #c026d3); box-shadow: 0 10px 24px rgba(124, 58, 237, .35); }
+.tarjeta-app .icono-app i + i { font-size: 1.3rem; }
+.tarjeta-app.sugerida { outline: 3px solid var(--oro, #f5b700); outline-offset: 3px; }
+.tarjeta-app.sugerida::before { content: 'Para tu equipo'; position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--oro, #f5b700); color: #3b1d05; font: 800 .72rem 'Outfit', sans-serif; letter-spacing: .04em; padding: .2rem .7rem; border-radius: 999px; white-space: nowrap; }
+.tarjeta-app .btn.disabled { opacity: .55; pointer-events: none; }
+.btn-instalar { color: #fde68a !important; font-weight: 700; }
+.btn-instalar:hover { color: #fff !important; }
+html.en-app #liInstalar, html.en-app #app { display: none !important; }
+html.en-apk .asis-oido, html.en-apk #asisMic { display: none !important; }
