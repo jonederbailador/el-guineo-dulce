@@ -1,0 +1,98 @@
+/* Asistentes virtuales Orbis y Bichota · arriba a la derecha */
+.asis-barra { position: fixed; top: 8px; right: 14px; z-index: 1045; display: flex; gap: 10px; align-items: flex-start; }
+.asis-boton { position: relative; border: 0; background: none; padding: 0; text-align: center; cursor: pointer; }
+.asis-cara { width: 62px; height: 62px; border-radius: 50%; display: block; background-repeat: no-repeat; background-color: #fff; border: 3px solid var(--asis-color); box-shadow: 0 0 0 2px rgba(18, 11, 46, .6), 0 0 18px var(--asis-color); transition: transform .25s ease; }
+.asis-boton:hover .asis-cara { transform: translateY(-2px) scale(1.06); }
+.asis-nombre { display: block; margin-top: 3px; font: 800 .7rem 'Outfit', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: rgba(18, 11, 46, .85); border: 1px solid var(--asis-color); border-radius: 999px; padding: 1px 8px; }
+.asis-boton.habla .asis-cara { animation: asisPulso 1s ease-in-out infinite; }
+.asis-boton.activo .asis-cara { outline: 3px solid #fff; outline-offset: 2px; }
+.asis-punto { position: absolute; top: 2px; right: 2px; width: 14px; height: 14px; border-radius: 50%; background: #22c55e; border: 2px solid #fff; }
+@keyframes asisPulso { 50% { box-shadow: 0 0 0 5px var(--asis-color), 0 0 30px var(--asis-color); } }
+
+.asis-panel { position: fixed; top: 104px; right: 14px; z-index: 1044; width: min(390px, calc(100vw - 28px)); max-height: calc(100vh - 120px); display: flex; flex-direction: column;
+  background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 24px 60px rgba(18, 11, 46, .35), 0 0 0 2px var(--asis-color); animation: asisEntra .3s cubic-bezier(.3, 1.4, .5, 1); }
+.asis-panel[hidden] { display: none; }
+@keyframes asisEntra { from { opacity: 0; transform: translateY(-10px) scale(.96); } to { opacity: 1; transform: none; } }
+.asis-cabecera { display: flex; gap: 12px; align-items: center; padding: 12px 14px; color: #fff; background: linear-gradient(135deg, var(--noche, #120b2e), var(--asis-fondo, #3b0764)); }
+.asis-cabecera .foto-viva { position: relative; width: 84px; height: 84px; flex: none; border-radius: 50%; overflow: hidden; background: #fff; border: 3px solid var(--asis-color); box-shadow: 0 0 22px var(--asis-color); }
+.asis-cabecera .foto-viva .quieta { position: absolute; inset: 0; background-repeat: no-repeat; }
+.asis-cabecera .foto-viva canvas { position: relative; width: 100%; height: 100%; display: block; }
+.asis-cabecera h3 { font-size: 1.15rem; margin: 0; color: #fff; }
+.asis-cabecera small { color: rgba(255, 255, 255, .8); display: block; line-height: 1.25; }
+.asis-cabecera .estado-voz { font-size: .72rem; color: var(--asis-color); font-weight: 700; }
+.asis-cabecera .btn-icono { margin-left: auto; align-self: flex-start; border: 0; background: rgba(255, 255, 255, .15); color: #fff; width: 34px; height: 34px; border-radius: 10px; }
+.asis-cabecera .btn-icono:hover { background: rgba(255, 255, 255, .3); }
+.asis-mensajes { flex: 1; overflow-y: auto; padding: 14px; background: #fbf9ff; display: flex; flex-direction: column; gap: 10px; min-height: 160px; }
+.asis-msg { max-width: 88%; padding: 9px 13px; border-radius: 16px; font-size: .93rem; line-height: 1.4; white-space: pre-line; }
+.asis-msg.de-asis { background: #fff; border: 1px solid rgba(124, 58, 237, .18); border-bottom-left-radius: 4px; align-self: flex-start; }
+.asis-msg.de-asis b.quien { display: block; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--asis-oscuro, #7c3aed); }
+.asis-msg.de-usuario { background: var(--asis-oscuro, #7c3aed); color: #fff; border-bottom-right-radius: 4px; align-self: flex-end; }
+.asis-chips { display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 12px 0; background: #fff; }
+.asis-chip { border: 1px solid rgba(124, 58, 237, .3); background: #f6f2ff; color: #4c1d95; border-radius: 999px; padding: 4px 10px; font-size: .8rem; font-weight: 700; }
+.asis-chip:hover { background: #ede4ff; }
+.asis-entrada { display: flex; gap: 6px; padding: 10px 12px 12px; background: #fff; }
+.asis-entrada input { flex: 1; border-radius: 12px; border: 1px solid rgba(124, 58, 237, .3); padding: 8px 12px; font-size: .93rem; }
+.asis-entrada input:focus { outline: 2px solid var(--asis-color); }
+.asis-entrada button { border: 0; border-radius: 12px; width: 42px; color: #fff; background: var(--asis-oscuro, #7c3aed); }
+.asis-entrada button.mic.escuchando { background: #e11d48; animation: asisPulso 1s infinite; }
+.asis-nota { font-size: .7rem; color: #8a7f99; padding: 0 12px 10px; background: #fff; margin: 0; }
+
+/* botones del reporte de ventas */
+.asis-acciones { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; white-space: normal; }
+.asis-accion { border: 1px solid rgba(124, 58, 237, .35); background: #f6f2ff; color: #4c1d95; border-radius: 10px; padding: 5px 10px; font-size: .8rem; font-weight: 700; }
+.asis-accion:hover { background: #ede4ff; }
+.asis-accion.wa { background: #25d366; border-color: #1da851; color: #fff; }
+.asis-accion.wa:hover { background: #1fb457; }
+.asis-accion-nota { display: block; margin-top: 4px; font-size: .68rem; color: #8a7f99; word-break: break-all; }
+html[data-tema="oscuro"] .asis-accion:not(.wa) { background: #33246b; color: #ece6ff; border-color: rgba(167, 139, 250, .35); }
+
+/* panel en pantalla negra */
+html[data-tema="oscuro"] .asis-panel { background: #1c1440; }
+html[data-tema="oscuro"] .asis-mensajes { background: #120b2e; }
+html[data-tema="oscuro"] .asis-msg.de-asis { background: #251a52; color: #ece6ff; border-color: rgba(167, 139, 250, .25); }
+html[data-tema="oscuro"] .asis-msg.de-asis b.quien { color: var(--asis-color); }
+html[data-tema="oscuro"] .asis-chips, html[data-tema="oscuro"] .asis-entrada, html[data-tema="oscuro"] .asis-nota { background: #1c1440; }
+html[data-tema="oscuro"] .asis-chip { background: #251a52; color: #e9e3ff; border-color: rgba(167, 139, 250, .35); }
+html[data-tema="oscuro"] .asis-chip:hover { background: #33246b; }
+html[data-tema="oscuro"] .asis-entrada input { background: #120b2e; color: #ece6ff; border-color: rgba(167, 139, 250, .35); }
+html[data-tema="oscuro"] .asis-nota { color: #9d92c2; }
+
+/* escucha activa («hola Orbis» / «hola Bichota») */
+.asis-oido { position: relative; align-self: flex-start; margin-top: 12px; width: 38px; border: 0; background: none; padding: 0; cursor: pointer; --asis-color: #22c55e; }
+.asis-oido .asis-oido-txt { position: absolute; top: 42px; right: 0; }
+.asis-oido i { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-size: 1.1rem; color: #fff; background: rgba(18, 11, 46, .85); border: 2px solid #8a7f99; transition: .2s; }
+.asis-oido .asis-oido-txt { font: 700 .62rem 'Outfit', sans-serif; color: #fff; background: rgba(18, 11, 46, .85); border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
+.asis-oido[data-estado="escuchando"] i { border-color: #22c55e; color: #4ade80; animation: oidoLatido 2.2s ease-in-out infinite; }
+.asis-oido[data-estado="conversando"] i { border-color: var(--asis-color); color: #fff; background: var(--asis-color); animation: oidoLatido 1s ease-in-out infinite; }
+.asis-oido[data-estado="bloqueado"] i, .asis-oido[data-estado="no"] i { border-color: #f87171; color: #f87171; }
+@keyframes oidoLatido { 50% { box-shadow: 0 0 0 6px rgba(74, 222, 128, .25); } }
+
+.asis-oido i { position: relative; }
+.asis-oido[data-estado="pausa"] i { border-color: #8a7f99; color: #8a7f99; }
+.asis-oido[data-estado="pausa"] i::after { content: ''; position: absolute; width: 26px; height: 2px; background: #f87171; transform: rotate(-45deg); }
+
+/* el panel no tapa la página */
+.asis-cabecera { gap: 10px; }
+.asis-cabecera .foto-viva { width: 72px; height: 72px; }
+.asis-cabecera .btn-icono + .btn-icono { margin-left: 0; }
+.asis-panel.mini { width: min(300px, calc(100vw - 28px)); }
+.asis-panel.mini .asis-mensajes, .asis-panel.mini .asis-chips, .asis-panel.mini .asis-entrada, .asis-panel.mini .asis-nota { display: none; }
+.asis-panel.mini .asis-cabecera { padding: 8px 10px; cursor: pointer; }
+.asis-panel.mini .asis-cabecera .foto-viva { width: 46px; height: 46px; border-width: 2px; }
+.asis-panel.mini .asis-cabecera small#asisSub { display: none; }
+.asis-panel.mini .asis-cabecera h3 { font-size: 1rem; }
+/* pantallas anchas: la página se corre a la izquierda mientras el panel está abierto, así nada queda debajo */
+@media (min-width: 1200px) {
+  body { transition: padding-right .25s ease; }
+  html.asis-dock body { padding-right: 404px; }
+}
+@media (max-width: 1199px) {
+  .asis-panel { max-height: min(60vh, calc(100vh - 160px)); }
+}
+
+@media (max-width: 991px) {
+  .asis-oido .asis-oido-txt { display: none; }
+  .asis-barra { top: 70px; right: 10px; }
+  .asis-cara { width: 52px; height: 52px; }
+  .asis-panel { top: 150px; max-height: calc(100vh - 160px); }
+}
