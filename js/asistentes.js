@@ -44,18 +44,37 @@
 
   /* ================= voz ================= */
   const TTS = 'speechSynthesis' in window ? window.speechSynthesis : null;
-  const FEM = /(salome|ximena|paloma|valentina|camila|andrea|sabina|helena|laura|elvira|dalia|lucia|paulina|elena|female|mujer)/i;
-  const MAS = /(luis|gonzalo|jorge|raul|andres|pablo|alvaro|diego|carlos|tomas|gerardo|male|hombre)/i;
+  const FEM = /(salome|ximena|paloma|valentina|camila|andrea|sabina|helena|laura|elvira|dalia|lucia|paulina|elena|monica|isabela|francisca|angelica|marisol|female|mujer)/i;
+  const MAS = /(luis|gonzalo|jorge|raul|andres|pablo|alvaro|diego|carlos|tomas|gerardo|juan|male|hombre)/i;
+  // primero la calidad: las voces viejas de Windows (Helena, Laura, Pablo, Raúl, Sabina…) suenan a robot, así que
+  // ganan las naturales de Edge, las de Google (Chrome) y las del celular, aunque no coincida el país
+  const NOVEDAD = /\b(eddy|flo|grandma|grandpa|abuel|reed|rocko|sandy|shelley|albert|bahh|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|whisper|wobble|zarvox|junior|kathy|fred|ralph)\b/i;
+  function calidadVoz(v){
+    if (NOVEDAD.test(norm(v.name))) return -100;
+    if (/natural|neural|online|premium|enhanced|mejorad/i.test(v.name)) return 100;
+    if (/^microsoft /i.test(v.name)) return -80;
+    if (/google/i.test(v.name) || v.localService === false) return 70;
+    return 20; // voces del celular (Android, iPhone)
+  }
   function vozPara(a){
     const vs = TTS ? TTS.getVoices().filter(v => /^es/i.test(v.lang)) : []; if (!vs.length) return null;
     const reg = v => (v.lang || '').toLowerCase().replace('_', '-').split('-')[1] || '';
-    const puntos = v => { const n = norm(v.name); let p = 0;
-      if (/natural|neural|online/i.test(v.name)) p += 50;
-      if (a.voz.pref.some(x => n.includes(x))) p += 40;
-      if ((a.voz.hombre ? MAS : FEM).test(n)) p += 30; else if ((a.voz.hombre ? FEM : MAS).test(n)) p -= 60;
+    const puntos = v => { const n = norm(v.name); let p = calidadVoz(v);
+      if (a.voz.pref.some(x => n.includes(x))) p += 25;
+      if ((a.voz.hombre ? MAS : FEM).test(n)) p += 35; else if ((a.voz.hombre ? FEM : MAS).test(n)) p -= 45;
       const i = a.voz.regiones.indexOf(reg(v)); p += i < 0 ? (reg(v) === 'es' ? -10 : 0) : 20 - i * 3;
       return p; };
     return vs.slice().sort((x, y) => puntos(y) - puntos(x))[0];
+  }
+  // frases enteras juntas (hasta ~170 letras por bloque): menos cortes y menos pausas; Chrome corta los bloques
+  // de más de ~15 segundos, por eso no se manda todo de una sola vez
+  function bloquesVoz(texto, max = 170){
+    const frases = String(texto).match(/[^.!?…]+[.!?…]*\s*/g) || [String(texto)];
+    const out = []; let cur = '';
+    const poner = p => { if (cur && (cur + p).length > max) { out.push(cur.trim()); cur = ''; } cur += p; };
+    frases.forEach(f => { if (f.length > max) (f.match(/[^,;:]+[,;:]?\s*/g) || [f]).forEach(poner); else poner(f); });
+    if (cur.trim()) out.push(cur.trim());
+    return out.filter(Boolean);
   }
   if (TTS) { TTS.getVoices(); TTS.onvoiceschanged = () => {}; }
 
@@ -76,7 +95,10 @@
   /* --- voz en vivo de Orbis (solo cuando la página está dentro de Orbis) --- */
   // voz en vivo (la misma del aula virtual de Orbis): el servidor del sitio (servidor.js) o el de Orbis entregan
   // un token temporal en /api/live-token. Abierto como archivo, o si no hay token, se usa la voz del navegador.
-  const live = {disponible: /^https?:$/.test(location.protocol) ? null : false, sesiones: {}, conectando: {}};
+  // solo en esta computadora o en la red de la casa hay quien entregue el token (servidor.js u Orbis);
+  // publicada en internet (GitHub Pages) no se intenta, así la primera frase no espera
+  const EN_LOCAL = /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[::1\])/.test(location.hostname);
+  const live = {disponible: /^https?:$/.test(location.protocol) && EN_LOCAL ? null : false, sesiones: {}, conectando: {}};
   function conectarLive(a){
     if (live.disponible === false) return Promise.resolve(null);
     if (live.sesiones[a.id]) return Promise.resolve(live.sesiones[a.id]);
@@ -128,21 +150,33 @@
       setTimeout(() => { if (!empezo && ses.actual) { ses.actual = null; res(false); } }, 12000);
     });
   }
+  let colaVoz = []; // Chrome a veces bota las frases de la memoria antes de terminarlas si no se guardan
   function hablarNavegador(a, texto, t){
     return new Promise(res => {
       if (!TTS) { res(); return; }
-      const partes = texto.match(/[^.!?¡¿…]+[.!?…]*|[¡¿][^.!?]+[.!?]*/g) || [texto]; let i = 0;
-      const v = vozPara(a);
-      const sig = () => {
-        if (t !== turno || i >= partes.length) { falsoHabla = false; res(); return; }
-        const u = new SpeechSynthesisUtterance(partes[i++].trim());
-        if (v) { u.voice = v; u.lang = v.lang; } else u.lang = a.lang;
-        u.rate = a.voz.rate; u.pitch = a.voz.pitch;
-        u.onstart = () => { falsoHabla = true; falsoT = performance.now(); };
-        u.onend = u.onerror = () => { falsoHabla = false; sig(); };
-        TTS.speak(u);
+      const partes = bloquesVoz(texto), v = vozPara(a);
+      // si no hay voz de hombre buena (Chrome en la computadora solo trae voces naturales de mujer), Orbis
+      // usa la natural un poquito más grave en vez de la de Windows que suena a robot
+      const pitch = a.voz.hombre && !(v && MAS.test(norm(v.name))) ? .9 : a.voz.pitch;
+      let quedan = partes.length, listo = false;
+      const tope = setTimeout(() => terminar(), (texto.length / 11 + 6) * 1000);
+      function terminar(){ if (listo) return; listo = true; clearTimeout(tope); if (t === turno) falsoHabla = false; res(); }
+      const arrancar = () => {
+        if (t !== turno) { terminar(); return; }
+        // todas las frases a la cola de una vez: el navegador las encadena sin esperar entre una y otra
+        colaVoz = partes.map(p => {
+          const u = new SpeechSynthesisUtterance(p);
+          if (v) { u.voice = v; u.lang = v.lang; } else u.lang = a.lang;
+          u.rate = a.voz.rate; u.pitch = pitch;
+          u.onstart = () => { if (t === turno) { falsoHabla = true; falsoT = performance.now(); } };
+          u.onend = u.onerror = () => { if (t !== turno || --quedan <= 0) terminar(); };
+          return u;
+        });
+        colaVoz.forEach(u => TTS.speak(u));
+        if (TTS.paused) TTS.resume();
       };
-      sig();
+      // justo después de cancelar, Chrome a veces se traga la primera frase: se espera un instante
+      setTimeout(arrancar, TTS.speaking || TTS.pending ? 120 : 50);
     });
   }
   const dinero = (e, c) => { const d = +e === 1 ? 'un dólar' : `${+e} dólares`; return +c ? `${d} con ${+c} centavos` : d; };
@@ -428,7 +462,14 @@
     else { V.abrirWhatsapp(texto); G().toast('En WhatsApp toca el clip 📎 › Documento y adjunta el PDF de tu carpeta Descargas', 'info'); }
   });
   function pintarChips(){ $('#asisChips').innerHTML = (flujo ? CHIPS_PEDIDO : CHIPS).map(c => `<button class="asis-chip" type="button">${esc(c)}</button>`).join(''); }
-  function estadoVoz(){ $('#asisEstadoVoz').textContent = !vozActiva ? 'Voz silenciada' : live.disponible ? 'Voz en vivo de Orbis (Gemini)' : live.disponible === null ? 'Preparando la voz en vivo…' : 'Voz natural del navegador'; }
+  function estadoVoz(){
+    let t;
+    if (!vozActiva) t = 'Voz silenciada';
+    else if (live.disponible) t = 'Voz en vivo de Orbis (Gemini)';
+    else if (live.disponible === null) t = 'Preparando la voz en vivo…';
+    else { const v = actual && vozPara(actual); t = v && calidadVoz(v) < 0 ? 'Voz básica del navegador · en Edge o en el celular suena más natural' : 'Voz natural del navegador'; }
+    $('#asisEstadoVoz').textContent = t;
+  }
   function decirMsg(a, t){ historial[a.id].push({de: 'asis', t}); if (actual && actual.id === a.id) pintarMensajes(); }
   function detener(){ presId++; callar(); }
   function abrir(id, saludo){
