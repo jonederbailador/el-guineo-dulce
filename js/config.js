@@ -47,6 +47,7 @@ window.GUINEO_CONFIG = {
   /* Estudiantes emprendedores del proyecto (1.º A · Desarrollo de Software). Fotos en img/equipo/. */
   CURSO: '1.º A · Desarrollo de Software',
   EQUIPO: [
+    {nombre: 'Emilsen Betancurt', foto: 'img/equipo/emilsen-betancurt.jpg'},
     {nombre: 'Silvia Isabel Caicedo Mina', foto: 'img/equipo/silvia-caicedo.jpg'},
     {nombre: 'Ana Chávez Bernal', foto: 'img/equipo/ana-chavez.jpg'},
     {nombre: 'Melany Falconez Canga', foto: 'img/equipo/melany-falconez.jpg'},
