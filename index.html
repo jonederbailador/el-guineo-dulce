@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El Guineo Dulce | Torta de banano con chocolate · ISTAE San Lorenzo</title>
+  <meta name="description" content="El Guineo Dulce: pastelería artesanal de la carrera de Desarrollo de Software del ISTAE. Torta de banano con chocolate y otros productos de guineo, pedidos por WhatsApp y pago con Deuna.">
+  <meta name="theme-color" content="#120b2e">
+  <link rel="icon" href="img/logo-el-guineo-dulce.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script>/* tema guardado (claro u oscuro) antes de pintar, para que no parpadee */
+    try { if (localStorage.getItem('guineo_tema') === 'oscuro') { document.documentElement.dataset.tema = 'oscuro'; document.documentElement.setAttribute('data-bs-theme', 'dark'); } } catch (e) {}</script>
+  <link rel="stylesheet" href="css/asistentes.css">
+</head>
+<body>
+
+<!-- ============ NAVEGACIÓN ============ -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-guineo" aria-label="Navegación principal">
+  <div class="container-fluid px-3 px-lg-4">
+    <a class="navbar-brand" href="#inicio">
+      <img src="img/logo-el-guineo-dulce.webp" alt="Logotipo de El Guineo Dulce">
+      <span><span class="marca-nombre">El Guineo Dulce</span><span class="marca-sub">ISTAE · San Lorenzo</span></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#nosotros">Nosotros</a></li>
+        <li class="nav-item"><a class="nav-link" href="#producto">Nuestro producto</a></li>
+        <li class="nav-item"><a class="nav-link" href="#elaboracion">Receta</a></li>
+        <li class="nav-item"><a class="nav-link" href="#pedidos">Pedidos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#feria">Feria</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+        <li class="nav-item"><button class="nav-link btn-tema" type="button" id="btnTema" aria-label="Cambiar a pantalla negra" title="Cambiar a pantalla negra"><i class="bi bi-moon-stars-fill"></i><span class="d-lg-none ms-2">Pantalla negra</span></button></li>
+        <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+          <a class="btn btn-oro btn-sm btn-pedido-nav" href="#pedidos"><i class="bi bi-bag-heart-fill"></i><span class="txt-pedido"> Realizar pedido</span> <span class="badge-carrito" id="navCartBadge">0</span></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main id="contenido">
+
+<!-- ============ INICIO ============ -->
+<section id="inicio" class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="hero-chip mb-3"><i class="bi bi-code-slash"></i> Emprendimiento ISTAE · Desarrollo de Software</span>
+        <h1>¡Pastelería artesanal con sabor a casa!<span class="marca-script">El Guineo Dulce</span></h1>
+        <p class="lead my-4">Disfruta nuestra torta de banano con chocolate: banano maduro, chispas de chocolate y el horneado lento de una receta casera. Pídela en porción o entera.</p>
+        <div class="d-flex flex-wrap align-items-center gap-3 justify-content-center justify-content-lg-start mb-4">
+          <div class="precio-promo"><strong>$1,00</strong><span>Precio promocional</span></div>
+          <div class="text-start"><b>Porción de torta de banano con chocolate</b><br><span class="hero-lema">Donde el código y el chocolate se encuentran</span></div>
+        </div>
+        <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+          <a href="#producto" class="btn btn-borde-claro"><i class="bi bi-eye"></i> Ver nuestro producto</a>
+          <a href="#pedidos" class="btn btn-oro"><i class="bi bi-cart-plus"></i> Hacer mi pedido</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-visual mx-auto" style="max-width:560px">
+          <span class="sello">100% Artesanal</span>
+          <img class="foto-principal img-fluid" src="img/productos/torta-banano-chocolate-portada.jpeg" alt="Torta de banano con chocolate en rebanadas" width="1536" height="1024">
+          <img class="logo-flotante" src="img/logo-el-guineo-dulce.webp" alt="" aria-hidden="true">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOSOTROS ============ -->
+<section id="nosotros" class="section-space">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5 text-center">
+        <img class="nosotros-logo" src="img/logo-el-guineo-dulce.webp" alt="Logotipo de El Guineo Dulce: pastelería artesanal, Desarrollo de Software Edition">
+        <p class="mt-3 fst-italic text-muted-suave">"Donde el código y el chocolate se encuentran"</p>
+        <div class="d-flex justify-content-center gap-2 flex-wrap">
+          <span class="pildora"><i class="bi bi-mortarboard"></i> ISTAE</span>
+          <span class="pildora"><i class="bi bi-laptop"></i> Desarrollo de Software</span>
+          <span class="pildora"><i class="bi bi-geo-alt"></i> San Lorenzo, Ecuador</span>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <span class="eyebrow"><i class="bi bi-heart"></i> Sobre nosotros</span>
+        <h2 class="titulo-seccion">Conoce El Guineo Dulce</h2>
+        <p>El Guineo Dulce es un emprendimiento de pastelería artesanal dedicado a la elaboración y comercialización de torta de banano con chocolate. Nuestro propósito es ofrecer un producto delicioso, fresco, casero y económico, que aproveche el guineo maduro de nuestra tierra y lo convierta en un postre irresistible.</p>
+        <p>Nacemos como una iniciativa académica de la carrera de Desarrollo de Software del Instituto Superior Tecnológico Alberto Enríquez (ISTAE) en San Lorenzo, Ecuador, demostrando cómo la tecnología impulsa los negocios locales: nuestros pedidos, pagos y atención se hacen con herramientas digitales y con la ayuda de nuestros asistentes virtuales.</p>
+        <div class="pildoras my-4">
+          <span class="pildora"><i class="bi bi-rocket-takeoff"></i> Emprendimiento estudiantil</span>
+          <span class="pildora"><i class="bi bi-people"></i> Trabajo en equipo</span>
+          <span class="pildora"><i class="bi bi-hand-thumbs-up"></i> Elaboración artesanal</span>
+          <span class="pildora"><i class="bi bi-check2-circle"></i> Ingredientes seleccionados</span>
+          <span class="pildora"><i class="bi bi-phone"></i> Pedidos mediante tecnología</span>
+          <span class="pildora"><i class="bi bi-robot"></i> Asistentes virtuales Orbis y Bichota</span>
+        </div>
+        <div class="propuesta">
+          <h3 class="h6 text-uppercase mb-1" style="letter-spacing:.1em;color:var(--violeta)">Nuestra propuesta de valor</h3>
+          <p class="mb-0">Ofrecer torta de banano con chocolate elaborada artesanalmente, con banano maduro, chispas de chocolate, ingredientes seleccionados, buena presentación y un precio accesible.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTOS ============ -->
+<section id="producto" class="section-space fondo-crema">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="eyebrow"><i class="bi bi-stars"></i> Catálogo oficial</span>
+      <h2 class="titulo-seccion">Nuestros deliciosos productos</h2>
+      <p class="lead-seccion">Torta de banano con chocolate horneada artesanalmente. Elige tu favorita al mejor precio.</p>
+    </div>
+    <div class="row g-4" id="catalogoProductos"><!-- se llena desde js/config.js --></div>
+    <!-- regalo: panelada con cada porción -->
+    <div class="promo-panelada tarjeta mt-5" id="panelada">
+      <div class="promo-foto afiches">
+        <a href="img/productos/promo-porcion-panelada-1-00.jpeg" target="_blank" rel="noopener" class="afiche a1"><img src="img/productos/promo-porcion-panelada-1-00.jpeg" alt="Afiche: porción de torta de guineo con agua de panela, todo desde $1,00" loading="lazy"></a>
+        <a href="img/productos/promo-porcion-panelada-1-25.jpeg" target="_blank" rel="noopener" class="afiche a2"><img src="img/productos/promo-porcion-panelada-1-25.jpeg" alt="Afiche: porción de torta de guineo con chocolate y agua de panela, solo $1,25" loading="lazy"></a>
+      </div>
+      <div class="promo-texto">
+        <span class="eyebrow"><i class="bi bi-gift-fill"></i> De regalo</span>
+        <h3 class="titulo-promo">¡Tu porción viene con <span>panelada</span>!</h3>
+        <p id="paneladaTexto">Por cada porción, de $1,00 o de $1,25, te regalamos una botellita de panelada bien fría.</p>
+        <ul class="promo-lista">
+          <li><i class="bi bi-check2-circle"></i> 1 porción = 1 panelada gratis</li>
+          <li><i class="bi bi-check2-circle"></i> Vale para la porción sola ($1,00) y con cobertura ($1,25)</li>
+          <li><i class="bi bi-check2-circle"></i> Bebida de panela, bien fría, en botellita plástica</li>
+        </ul>
+        <a class="btn btn-oro" href="#pedidos"><i class="bi bi-bag-heart-fill"></i> Pedir mi porción con panelada</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RECETA / ELABORACIÓN ============ -->
+<section id="elaboracion" class="section-space">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="eyebrow"><i class="bi bi-fire"></i> Proceso artesanal · Recetario casero</span>
+      <h2 class="titulo-seccion">Torta de banano con chocolate</h2>
+      <p class="lead-seccion">Cada torta pasa por un cuidadoso proceso de elaboración para garantizar un sabor inigualable. Esta es nuestra receta.</p>
+      <div class="receta-datos justify-content-center mt-4">
+        <span class="receta-dato"><i class="bi bi-thermometer-half"></i> Horno: 163 °C (325 °F)</span>
+        <span class="receta-dato"><i class="bi bi-hourglass-split"></i> Horneado: 70 min</span>
+        <span class="receta-dato"><i class="bi bi-bounding-box"></i> Molde: 23 × 13 × 8 cm</span>
+      </div>
+    </div>
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-5">
+        <div class="tarjeta p-4 h-100">
+          <h3 class="h4 mb-1"><i class="bi bi-basket2-fill" style="color:var(--oro)"></i> Ingredientes</h3>
+          <p class="small text-muted-suave mb-3">Toca cada ingrediente para marcarlo mientras cocinas.</p>
+          <ul class="ingredientes-lista" id="listaIngredientes">
+            <li><input type="checkbox" aria-label="Marcar"><span>2 tazas (280 g) de harina de trigo para todo uso</span></li>
+            <li><input type="checkbox" aria-label="Marcar"><span>¾ cucharadita de sal</span></li>
+            <li><input type="checkbox" aria-label="Marcar"><span>1 cucharadita de bicarbonato de sodio</span></li>
+            <li><input type="checkbox" aria-label="Marcar"><span>1 cucharadita de polvo para hornear</span></li>
+            <li><input type="checkbox" aria-label="Marcar"><span>3 bananos maduros</span></li>
+            <li><input type="checkbox" aria-label="Marcar"><span>½ taza (113 g) de mantequilla a temperatura ambiente</span></li>
+            <li><input type="checkbox" aria-label="Marcar"><span>1 taza (200 g) de azúcar blanca granulada</span></li>
+            <li><input type="checkbox" aria-label="Marcar"><span>2 huevos grandes a temperatura ambiente</span></li>
+            <li><input type="checkbox" aria-label="Marcar"><span>1 cucharada de leche o suero de leche</span></li>
+            <li><input type="checkbox" aria-label="Marcar"><span>1 cucharadita de extracto de vainilla</span></li>
+            <li><input type="checkbox" aria-label="Marcar"><span>¾ taza (131 g) de chispas de chocolate (opcional)</span></li>
+          </ul>
+          <a class="btn btn-neon w-100 mt-4" href="docs/Receta_torta_de_banano_con_chocolate.docx" download><i class="bi bi-file-earmark-word"></i> Descargar la receta (Word)</a>
+          <p class="small text-muted-suave mt-2 mb-0">Fuente: Sweet y Salado — receta de las imágenes proporcionadas.</p>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="row g-3" id="pasosReceta">
+          <div class="col-md-6"><div class="tarjeta paso"><span class="num">01</span><div><h3>Precalentar</h3><p>Precalienta el horno a 163 °C (325 °F).</p></div></div></div>
+          <div class="col-md-6"><div class="tarjeta paso"><span class="num">02</span><div><h3>Ingredientes secos</h3><p>Mezcla la harina, la sal, el bicarbonato y el polvo para hornear en un recipiente. Reserva.</p></div></div></div>
+          <div class="col-md-6"><div class="tarjeta paso"><span class="num">03</span><div><h3>Bananos</h3><p>Tritura los bananos con un tenedor o triturador de papas y reserva.</p></div></div></div>
+          <div class="col-md-6"><div class="tarjeta paso"><span class="num">04</span><div><h3>Preparar la masa</h3><p>Mezcla la mantequilla y el azúcar hasta que esté cremosa. Agrega los huevos uno por uno; incorpora la leche, la vainilla, el puré de banano y las chispas. Añade los secos y mezcla hasta que no se vea la harina.</p></div></div></div>
+          <div class="col-md-6"><div class="tarjeta paso"><span class="num">05</span><div><h3>Hornear</h3><p>Vierte la masa en el molde engrasado y enharinado. Hornea 1 hora y 10 minutos o hasta que un palillo en el centro salga limpio.</p></div></div></div>
+          <div class="col-md-6"><div class="tarjeta paso"><span class="num">06</span><div><h3>Dejar enfriar</h3><p>Deja reposar 10 minutos en el molde sobre una rejilla. Desmolda y deja enfriar completamente antes de servir.</p></div></div></div>
+        </div>
+        <div class="row g-3 mt-1 galeria-receta">
+          <div class="col-6"><img src="img/productos/torta-banano-rebanadas.jpeg" alt="Torta de banano en rebanadas con chispas de chocolate" loading="lazy"></div>
+          <div class="col-6"><img src="img/productos/torta-banano-chispas-cobertura.jpeg" alt="Torta de banano con chispas y cobertura de chocolate" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+    <div class="higiene mt-4 d-flex gap-3 align-items-start">
+      <i class="bi bi-shield-check fs-1"></i>
+      <div><h3 class="h5 mb-1">Compromiso con la higiene y manipulación segura</h3>
+      <p class="mb-0">Todo nuestro proceso cumple con normas de limpieza, uso de guantes, gorros, utensilios desinfectados y manipulación adecuada de alimentos para cuidar tu salud. Empacamos de forma higiénica y práctica para entregar al cliente.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PEDIDOS ============ -->
+<section id="pedidos" class="section-space fondo-crema">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="eyebrow"><i class="bi bi-bag-check"></i> Pedidos en línea</span>
+      <h2 class="titulo-seccion">¡Haz tu pedido fácilmente!</h2>
+      <p class="lead-seccion">Agrega las unidades que desees, completa tus datos y envía tu pedido directamente por WhatsApp.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="tarjeta p-4 h-100">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="h4 m-0"><i class="bi bi-cart3" style="color:var(--violeta)"></i> Tu carrito de compras</h3>
+            <button class="btn btn-sm btn-outline-secondary rounded-pill" id="clearCartBtn" type="button"><i class="bi bi-trash"></i> Vaciar</button>
+          </div>
+          <div class="d-grid gap-2 mb-3" id="miniProductos"></div>
+          <div id="cartItemsContainer"></div>
+          <div class="totales mt-3">
+            <div><span>Cantidad total:</span><b id="cartTotalQty">0 unidades</b></div>
+            <div><span>Subtotal:</span><b id="cartSubtotal">$0,00 USD</b></div>
+            <div class="total"><span>Total a pagar:</span><span id="cartTotal">$0,00 USD</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="tarjeta p-4 h-100">
+          <h3 class="h4 mb-3"><i class="bi bi-person-lines-fill" style="color:var(--violeta)"></i> Datos del pedido</h3>
+          <form id="orderForm" novalidate>
+            <div class="mb-3"><label class="form-label" for="customerName">Nombre del cliente *</label><input class="form-control" id="customerName" type="text" placeholder="Ej: María Mendoza" required maxlength="60" autocomplete="name"></div>
+            <div class="mb-3"><label class="form-label" for="customerPhone">Número de contacto *</label><input class="form-control" id="customerPhone" type="tel" placeholder="Ej: 0991234567" required maxlength="15" autocomplete="tel"></div>
+            <div class="mb-3"><label class="form-label" for="orderNotes">Observaciones adicionales</label><textarea class="form-control" id="orderNotes" rows="2" maxlength="300" placeholder="Ej: Entregar en el patio del ISTAE, con cobertura extra, etc. (Opcional)"></textarea></div>
+            <div class="mb-3"><label class="form-label" for="payMethod">Forma de pago</label>
+              <select class="form-select" id="payMethod"><option value="Deuna (QR)" selected>Deuna – pago con QR</option><option value="Efectivo">Efectivo al recibir</option></select>
+              <p class="small text-muted-suave mt-1 mb-0" id="payHint">Ver el QR de Deuna y envía el comprobante por WhatsApp.</p>
+            </div>
+            <div class="resumen-pedido mb-3"><b>Resumen del pedido:</b> <span id="formSummaryText">0 unidades — Total: $0,00 USD</span><div class="small mt-1" id="formItemsBreakdown">Agrega al menos una porción desde el catálogo o el carrito.</div></div>
+            <button class="btn btn-whatsapp w-100 py-3" type="submit"><i class="bi bi-whatsapp"></i> Confirmar pedido por WhatsApp</button>
+            <p class="small text-muted-suave mt-2 mb-0 text-center">Se generará tu mensaje de pedido listo para enviar por WhatsApp. Puedes pagar con Deuna o en efectivo.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="deuna mt-4" id="pagoDeuna">
+      <div class="row align-items-center g-4">
+        <div class="col-md-8">
+          <span class="eyebrow" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)">Pago sin efectivo</span>
+          <h3 class="h3">Paga con Deuna</h3>
+          <ol class="mb-2"><li>Abre la app Deuna (o la de tu banco compatible).</li><li>Escanea este código QR.</li><li>Ingresa el total de tu pedido y confirma el pago.</li><li>Envía la captura del comprobante por WhatsApp junto con tu pedido.</li></ol>
+          <p class="mb-0" id="deunaBeneficiario"></p>
+        </div>
+        <div class="col-md-4 text-center"><div class="qr-deuna" id="deunaQr"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FERIA ============ -->
+<section id="feria" class="section-space fondo-noche">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="eyebrow"><i class="bi bi-calendar-event"></i> Evento académico</span>
+      <h2 class="titulo-seccion">¡Visítanos en nuestra feria gastronómica!</h2>
+      <p class="lead-seccion">Encuentra toda la información de nuestro stand y accede rápidamente escaneando el código QR.</p>
+    </div>
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-7">
+        <div class="p-4 rounded-4" style="background:rgba(255,255,255,.06);border:1px solid rgba(167,139,250,.35)">
+          <div class="dato-feria"><i class="bi bi-shop"></i><div><small>Emprendimiento</small>El Guineo Dulce</div></div>
+          <div class="dato-feria"><i class="bi bi-mortarboard"></i><div><small>Institución y carrera</small>ISTAE · Desarrollo de Software</div></div>
+          <div class="dato-feria"><i class="bi bi-geo-alt"></i><div><small>Ubicación</small>San Lorenzo, Ecuador</div></div>
+          <div class="dato-feria"><i class="bi bi-cash-coin"></i><div><small>Formas de pago</small>Efectivo y Deuna</div></div>
+          <div class="d-flex justify-content-between align-items-center mt-3"><h3 class="h5 m-0">Detalles de la feria</h3><button class="btn btn-sm btn-borde-claro" id="toggleEditFairBtn" type="button"><i class="bi bi-pencil"></i> Editar datos</button></div>
+          <div id="fairDisplayMode">
+            <div class="dato-feria"><i class="bi bi-calendar3"></i><div><small>Fecha de la feria</small><span id="fairDateDisplay"></span></div></div>
+            <div class="dato-feria"><i class="bi bi-clock"></i><div><small>Horario de atención</small><span id="fairHoursDisplay"></span></div></div>
+            <div class="dato-feria border-0"><i class="bi bi-pin-map"></i><div><small>Ubicación del stand</small><span id="fairStandDisplay"></span></div></div>
+          </div>
+          <form id="fairEditForm" class="mt-3" hidden>
+            <input class="form-control mb-2" id="fairDateInput" placeholder="Fecha" maxlength="60">
+            <input class="form-control mb-2" id="fairHoursInput" placeholder="Horario" maxlength="60">
+            <input class="form-control mb-2" id="fairStandInput" placeholder="Ubicación del stand" maxlength="60">
+            <div class="d-flex gap-2"><button class="btn btn-oro btn-sm" type="submit">Guardar</button><button class="btn btn-borde-claro btn-sm" type="button" id="cancelEditFairBtn">Cancelar</button></div>
+          </form>
+        </div>
+      </div>
+      <div class="col-lg-5 text-center">
+        <h3 class="h5">Acceso rápido en la feria</h3>
+        <p class="text-muted-suave">Escanea nuestro código QR. Comparte o escanéalo para abrir la página de pedidos desde cualquier celular.</p>
+        <div class="caja-qr"><div id="qrcodeContainer"></div></div>
+        <div class="mt-3"><button class="btn btn-oro" id="downloadQrBtn" type="button"><i class="bi bi-download"></i> Descargar QR</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section id="contacto" class="section-space fondo-crema">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="eyebrow"><i class="bi bi-headset"></i> Atención al cliente</span>
+      <h2 class="titulo-seccion">¡Estamos para atenderte!</h2>
+      <p class="lead-seccion">¿Tienes preguntas sobre nuestros pedidos o la feria gastronómica? Escríbenos con gusto, o pregúntale a Orbis o a la Bichota arriba a la derecha.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="tarjeta p-4 h-100">
+          <h3 class="h5">Información del emprendimiento</h3>
+          <ul class="list-unstyled info-contacto">
+            <li><i class="bi bi-shop"></i><span><b>El Guineo Dulce</b><br>Pastelería artesanal estudiantil</span></li>
+            <li><i class="bi bi-mortarboard"></i><span>Instituto Superior Tecnológico Alberto Enríquez<br>Carrera de Desarrollo de Software</span></li>
+            <li><i class="bi bi-geo-alt"></i><span>San Lorenzo – Ecuador</span></li>
+            <li><i class="bi bi-calendar-event"></i><span>Feria Gastronómica Institucional</span></li>
+          </ul>
+          <button class="btn btn-whatsapp w-100" id="directWhatsappBtn" type="button"><i class="bi bi-whatsapp"></i> Contactar por WhatsApp</button>
+          <p class="mt-3 mb-1"><b>Redes sociales:</b></p>
+          <div id="socialLinksList" class="small text-muted-suave"></div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="tarjeta p-4 h-100">
+          <h3 class="h5">Formulario de contacto</h3>
+          <form id="contactForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label" for="contactName">Tu nombre *</label><input class="form-control" id="contactName" required maxlength="60"></div>
+              <div class="col-md-6"><label class="form-label" for="contactReach">Teléfono o correo *</label><input class="form-control" id="contactReach" required maxlength="80"></div>
+              <div class="col-12"><label class="form-label" for="contactMsg">Mensaje *</label><textarea class="form-control" id="contactMsg" rows="4" required maxlength="600"></textarea></div>
+              <div class="col-12"><button class="btn btn-neon" type="submit"><i class="bi bi-send"></i> Enviar mensaje</button></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EQUIPO ============ -->
+<section id="equipo" class="section-space fondo-noche">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="eyebrow"><i class="bi bi-stars"></i> Talento ISTAE</span>
+      <h2 class="titulo-seccion">Detrás de El Guineo Dulce</h2>
+      <p class="lead-seccion">Los emprendedores del proyecto: estudiantes de 1.º A de la carrera de Desarrollo de Software del ISTAE, con su docente tutor.</p>
+    </div>
+    <div class="row g-4 justify-content-center" id="gridEquipo"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-md-6 d-flex align-items-center gap-3">
+        <img src="img/logo-el-guineo-dulce.webp" alt="" width="84" height="84" style="border-radius:50%">
+        <div><span class="marca-script">El Guineo Dulce</span><br><small>Pastelería artesanal · Desarrollo de Software Edition · ISTAE San Lorenzo</small></div>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <a href="#pedidos" class="btn btn-oro btn-sm"><i class="bi bi-bag-heart"></i> Hacer mi pedido</a>
+      </div>
+    </div>
+    <p class="small mt-4 mb-0">Receta de la torta de banano con chocolate: Sweet y Salado (adaptada por el equipo de El Guineo Dulce).</p>
+    <p class="small mt-4 mb-0 text-center">&copy; 2026 El Guineo Dulce · ISTAE · San Lorenzo, Esmeraldas, Ecuador.</p>
+  </div>
+</footer>
+
+<!-- Modal: confirmar pedido -->
+<div class="modal fade" id="orderConfirmModal" tabindex="-1" aria-labelledby="orderConfirmTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title h5" id="orderConfirmTitle"><i class="bi bi-whatsapp text-success"></i> Tu pedido está listo</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+    <div class="modal-body">
+      <div class="alert alert-warning small" id="whatsappConfigAlert" hidden>Todavía no está configurado el número de WhatsApp del emprendimiento (js/config.js). Copia el mensaje y envíalo manualmente.</div>
+      <pre class="p-3 rounded-3 small" style="white-space:pre-wrap;background:#f6f3ff" id="whatsappMessagePreview"></pre>
+    </div>
+    <div class="modal-footer"><button class="btn btn-outline-secondary" id="copyOrderMsgBtn" type="button"><i class="bi bi-clipboard"></i> Copiar mensaje</button><a class="btn btn-whatsapp" id="openWhatsappLink" href="#" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Abrir WhatsApp</a></div>
+  </div></div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 start-0 p-3" id="toastContainer"></div>
+
+<!-- Asistentes virtuales: Orbis y la Bichota (arriba a la derecha) -->
+<div id="asistentes" aria-label="Asistentes virtuales"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/ventas.js"></script>
+<script src="js/asistentes.js"></script>
+</body>
+</html>
