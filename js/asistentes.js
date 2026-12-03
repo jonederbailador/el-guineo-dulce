@@ -66,9 +66,9 @@
       return p; };
     return vs.slice().sort((x, y) => puntos(y) - puntos(x))[0];
   }
-  // frases enteras juntas (hasta ~170 letras por bloque): menos cortes y menos pausas; Chrome corta los bloques
-  // de más de ~15 segundos, por eso no se manda todo de una sola vez
-  function bloquesVoz(texto, max = 170){
+  // frases enteras juntas (hasta ~130 letras por bloque, unos 11 segundos): menos cortes y menos pausas; Chrome
+  // corta los bloques de más de ~15 segundos, por eso no se manda todo de una sola vez
+  function bloquesVoz(texto, max = 130){
     const frases = String(texto).match(/[^.!?…]+[.!?…]*\s*/g) || [String(texto)];
     const out = []; let cur = '';
     const poner = p => { if (cur && (cur + p).length > max) { out.push(cur.trim()); cur = ''; } cur += p; };
