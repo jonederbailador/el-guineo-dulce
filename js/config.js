@@ -63,6 +63,13 @@ window.GUINEO_CONFIG = {
     {nombre: 'Kimberlin Villa Nazareno', foto: 'img/equipo/kimberlin-villa.jpg'},
     {nombre: 'Carlos Villamar', foto: 'img/equipo/carlos-villamar.jpg'},
   ],
+  /* Música que ponen los asistentes (videos oficiales de YouTube, en un reproductor pequeño; no se descargan):
+     «Bichota, canta tu canción» → oficial · «dedícame una música (para Jonathan)» → dedicatoria · «cántate una canción» → lista */
+  MUSICA: {
+    oficial:     {id: 'QaXhVryxVBk', titulo: 'Bichota · KAROL G'},
+    dedicatoria: {id: 'Ou2c2aj5Fcw', titulo: 'Ay, DiOs Mío! · KAROL G'},
+    lista:       {id: 'xfdG6vwIGGU', titulo: 'Culpables · KAROL G, Anuel AA', lista: 'RDxfdG6vwIGGU'},
+  },
   /* Docente tutor del proyecto */
   DOCENTES: [
     {nombre: 'MSc. Jonathan Arana', rol: 'Docente tutor del proyecto', foto: 'img/equipo/jonathan-arana.jpg'},

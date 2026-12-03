@@ -358,6 +358,52 @@
     return `Te leo tu pedido: ${resumenCarrito()}. A nombre de ${flujo.nombre}, celular ${flujo.tel}, pago ${flujo.pago === 'Efectivo' ? 'en efectivo' : 'con Deuna'}${flujo.notas ? '. Observaciones: ' + flujo.notas : ''}. ¿Lo confirmo y lo enviamos por WhatsApp?`;
   }
 
+  /* ---------- música: videos oficiales de YouTube en un reproductor pequeño (los asistentes los ponen, no los cantan) ---------- */
+  const NO_NOMBRE = new Set(['mi', 'ti', 'el', 'la', 'los', 'las', 'un', 'una', 'nosotros', 'todos', 'ella', 'ellos', 'usted', 'ustedes', 'que', 'con', 'de', 'y']);
+  function paraQuien(n, texto){
+    const m = /\b(?:para|pa|a)\s+([a-zñ]+)(?:\s+([a-zñ]+))?/.exec(n.replace(/^.*?\b(dedica\w*)\b/, ''));
+    if (!m || NO_NOMBRE.has(m[1]) || /^(musica|cancion|tema)$/.test(m[1])) return '';
+    if (m[1] === 'jonathan' || m[1] === 'jona') return 'Jonathan';
+    // el nombre como lo escribiste (con tildes: «María»)
+    const tal = w => (String(texto || '').split(/[\s,.;:!¡?¿]+/).find(x => norm(x) === w) || w);
+    const cap = w => { w = tal(w); return w.charAt(0).toUpperCase() + w.slice(1); };
+    return cap(m[1]) + (m[2] && !NO_NOMBRE.has(m[2]) && !/^(musica|cancion|tema|por|porfa|porfavor)$/.test(m[2]) ? ' ' + cap(m[2]) : '');
+  }
+  function textoMusica(a, tipo, para){
+    const M = (window.GUINEO_CONFIG && window.GUINEO_CONFIG.MUSICA) || {}, t = (M[tipo] || {}).titulo || 'una canción';
+    const f = a.femenina;
+    if (tipo === 'parar') return f ? 'Listo, mi amor, ya paré la música.' : 'Listo, pana, ya paré la música.';
+    if (tipo === 'oficial') return f ? `¡Uy, sí, mi amor! Te pongo «${t.split(' · ')[0]}», la canción que lleva mi nombre. ¡Súbele el volumen y a gozar, bebé!` : `¡De una, pana! Le pongo «${t.split(' · ')[0]}», la canción que lleva el nombre de la Bichota. ¡A gozar!`;
+    if (tipo === 'dedicatoria') {
+      if (para) return f ? `¡Ay, ${para}, esta va con todo mi cariño pa' ti, mi amor! «${t.split(' · ')[0]}». Disfrútala, que te la mereces, ¿sí o qué?` : `¡Esta va dedicada a ${para}, con todo el cariño de El Guineo Dulce! «${t.split(' · ')[0]}». ¡Que la disfrute!`;
+      return f ? `¡Ay, mi amor, esta te la dedico con todo el corazón! «${t.split(' · ')[0]}». Ponte cómodo y disfrútala, bebé.` : `¡Con todo gusto, pana! Esta va dedicada para usted: «${t.split(' · ')[0]}». ¡Disfrútela!`;
+    }
+    return f ? `¡Ay, música es lo que hay, mi amor! Te pongo «${t.split(' · ')[0]}», y después siguen más. Si quieres otra, toca «Siguiente».` : `¡De una, pana! Le pongo «${t.split(' · ')[0]}» y después siguen más. Para cambiar, toque «Siguiente».`;
+  }
+  let reproductor = null;
+  function cerrarMusica(){ if (reproductor) { reproductor.remove(); reproductor = null; } }
+  function ponerMusica(tipo, color){
+    const M = (window.GUINEO_CONFIG && window.GUINEO_CONFIG.MUSICA) || {}, v = M[tipo]; if (!v) return;
+    cerrarMusica();
+    const p = new URLSearchParams({autoplay: '1', rel: '0', playsinline: '1', enablejsapi: '1'});
+    if (/^https?:$/.test(location.protocol)) p.set('origin', location.origin);
+    if (v.lista) p.set('list', v.lista);
+    const ver = `https://www.youtube.com/watch?v=${v.id}${v.lista ? '&list=' + v.lista : ''}`;
+    reproductor = document.createElement('div');
+    reproductor.className = 'asis-musica'; reproductor.style.setProperty('--asis-color', color || '#ff4fa3');
+    reproductor.innerHTML = `<div class="asis-musica-barra"><i class="bi bi-music-note-beamed"></i><span>${esc(v.titulo || 'Música')}</span>
+        ${v.lista ? '<button type="button" data-mus="sig" title="Siguiente canción"><i class="bi bi-skip-forward-fill"></i></button>' : ''}
+        <a href="${ver}" target="_blank" rel="noopener" title="Abrir en YouTube"><i class="bi bi-youtube"></i></a>
+        <button type="button" data-mus="cerrar" title="Cerrar la música"><i class="bi bi-x-lg"></i></button></div>
+      <iframe src="https://www.youtube.com/embed/${v.id}?${p}" title="${esc(v.titulo || 'Música')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    reproductor.addEventListener('click', e => {
+      const b = e.target.closest('[data-mus]'); if (!b) return;
+      if (b.dataset.mus === 'cerrar') cerrarMusica();
+      else { const f = $('iframe', reproductor); f.contentWindow && f.contentWindow.postMessage(JSON.stringify({event: 'command', func: 'nextVideo', args: []}), '*'); }
+    });
+    document.body.appendChild(reproductor);
+  }
+
   function responder(a, texto){
     const n = norm(texto).replace(/^(oye |hey |ey )?(orbis|orbiz|orbit|orbits|orbitz|orvis|orbi|bichota|vichota)\b[ ,]*/, ''), ok = pick(a.ok), cierre = pick(a.cierre), g = G();
     if (!n) return a.noEntiendo;
@@ -366,6 +412,11 @@
       const clave = /\bayer\b/.test(n) ? 'ayer' : /\b(hoy|del dia|de este dia)\b/.test(n) ? 'hoy' : /semana/.test(n) ? 'semana' : /\bmes\b/.test(n) ? 'mes' : 'todo';
       return {reporte: clave};
     }
+    // música (videos oficiales de YouTube en un reproductor pequeño): «para la música», «dedícame una música…», «canta tu canción», «cántate una canción»
+    if (/^(para|quita|apaga|deten|detener|calla|cierra|silencia)\b.{0,15}\b(musica|cancion|video|tema)/.test(n)) return {musica: 'parar'};
+    if (/\b(dedica|dedicame|dedicale|dedicales|dedicanos|dedicatoria|dedicar)\b/.test(n) && !/\b(pedido|torta)\b/.test(n)) return {musica: 'dedicatoria', para: paraQuien(n, texto)};
+    if (/(tu|la|su) (cancion|tema|musica) oficial|cancion oficial|\b(canta|cantame|cantanos|cantate|cante|cantar|pon|ponme|ponnos|reproduce)\b.{0,12}\b(tu|la|su) (cancion|tema|musica)\b/.test(n)) return {musica: 'oficial'};
+    if (/\b(canta|cantame|cantanos|cantate|cante|cantar|ponme|ponnos|reproduce)\b.{0,25}\b(cancion|cancioncita|musica|musiquita|tema|algo)\b|^(canta|cantate|cantame|cantanos)\b|\bpon(me|nos)? musica\b/.test(n)) return {musica: 'lista'};
     if (flujo) return pedido(a, texto);
     // «envía el pedido» con el pedido ya armado: el navegador solo deja abrir WhatsApp con un toque
     if (/(envia|enviar|enviemos|manda|mandar)\b.{0,20}\b(pedido|orden|whatsapp)/.test(n) && document.querySelector('#orderConfirmModal.show'))
@@ -428,7 +479,7 @@
   const panel = $('#asisPanel'), msgs = $('#asisMensajes');
   let actual = null, quitarFoto = null;
   const historial = {orbis: [], bichota: []};
-  const CHIPS = ['Danos una presentación', 'Toma mi pedido', '¿Cuánto cuesta?', 'La receta', '¿Cómo pago con Deuna?', '¿Cuándo es la feria?', '¿Por qué guineo?'];
+  const CHIPS = ['Danos una presentación', 'Toma mi pedido', '¿Cuánto cuesta?', 'La receta', '¿Cómo pago con Deuna?', '¿Cuándo es la feria?', '¿Por qué guineo?', 'Canta tu canción', 'Dedícame una música'];
   const CHIPS_PEDIDO = ['Eso es todo', 'Una torta entera bañada', 'Dos porciones', 'Deuna', 'Efectivo', 'Ninguna', 'Sí, confirmo', 'Cancelar pedido'];
 
   function pintarMensajes(){ msgs.innerHTML = historial[actual.id].map((m, k) => m.de === 'asis' ? `<div class="asis-msg de-asis"><b class="quien">${actual.nombre}</b>${esc(m.t)}${m.rep ? botonesReporte(k, m.rep) : ''}</div>` : `<div class="asis-msg de-usuario">${esc(m.t)}</div>`).join(''); msgs.scrollTop = msgs.scrollHeight; }
@@ -496,6 +547,12 @@
     const r = responder(a, t);
     if (r && r.presentacion) { pintarChips(); presentar(a); return; }
     if (r && r.reporte) { pintarChips(); darReporte(a, r.reporte); return; }
+    if (r && r.musica) {
+      const txt = textoMusica(a, r.musica, r.para); decirMsg(a, txt); pintarChips();
+      if (r.musica === 'parar') { cerrarMusica(); decir(a, txt); return; }
+      cerrarMusica(); decir(a, txt).then(() => { if (actual === a) { conversar(false); ponerMusica(r.musica, a.color); } });
+      return;
+    }
     decirMsg(a, r); pintarChips();
     decir(a, r).then(() => { if (porVoz && flujo && actual === a && !panel.hidden) escuchar(); }); // en el pedido, vuelve a escuchar solo
   }
@@ -606,6 +663,11 @@
     if (!final) { if (oido.conversando) $('#asisTexto').value = alts[0]; return; }
     $('#asisTexto').value = '';
     if (esEco(ns[0])) return; // su propia voz que llegó tarde al micrófono
+    // con música sonando, la letra (que dice «Bichota») no despierta a nadie: solo se oye «para la música»
+    if (reproductor) {
+      if (ns.some(x => /\b(para|parale|quita|quitale|apaga|cierra|deten|detener|calla)\w*\b.{0,15}\b(musica|cancion|video)\b/.test(x)) && actual) { conversar(false); enviar('para la música', true); }
+      return;
+    }
     // 1) «hola Orbis» / «hola Bichota»: despierta y saluda (también sirve para cambiar de asistente)
     for (const [id, re] of DESPIERTA) {
       const k = ns.findIndex(x => re.test(x)); if (k < 0) continue;
