@@ -1,0 +1,24 @@
+{
+  "id": "./",
+  "name": "El Guineo Dulce · Pastelería artesanal ISTAE",
+  "short_name": "Guineo Dulce",
+  "description": "Torta de banano con chocolate de 1.º A de Desarrollo de Software del ISTAE (San Lorenzo): catálogo, pedidos por WhatsApp, pago con Deuna y los asistentes Orbis y Bichota.",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "./?origen=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#120b2e",
+  "theme_color": "#120b2e",
+  "categories": ["food", "shopping", "education"],
+  "icons": [
+    { "src": "img/app/pwa-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/app/pwa-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/app/pwa-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Hacer mi pedido", "short_name": "Pedido", "url": "./?origen=app#pedidos", "icons": [{ "src": "img/app/pwa-icon-192.png", "sizes": "192x192" }] },
+    { "name": "Receta de la torta", "short_name": "Receta", "url": "./?origen=app#elaboracion", "icons": [{ "src": "img/app/pwa-icon-192.png", "sizes": "192x192" }] }
+  ]
+}
