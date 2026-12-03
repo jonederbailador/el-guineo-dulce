@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 560" role="img" aria-label="Botella plástica de panelada bien fría, con un bloque de panela y una rodaja de limón">
+  <defs>
+    <radialGradient id="halo" cx="50%" cy="46%" r="55%">
+      <stop offset="0" stop-color="#ffe9b0"/>
+      <stop offset=".55" stop-color="#ffd27a" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="liquido" x1="0" x2="1">
+      <stop offset="0" stop-color="#7a3d0c"/>
+      <stop offset=".22" stop-color="#b8661a"/>
+      <stop offset=".5" stop-color="#e0923a"/>
+      <stop offset=".78" stop-color="#b5621a"/>
+      <stop offset="1" stop-color="#6b330a"/>
+    </linearGradient>
+    <linearGradient id="vidrio" x1="0" x2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset=".18" stop-color="#fff" stop-opacity=".08"/>
+      <stop offset=".7" stop-color="#fff" stop-opacity=".04"/>
+      <stop offset=".86" stop-color="#fff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="vacio" x1="0" x2="1">
+      <stop offset="0" stop-color="#e9f4fb" stop-opacity=".85"/>
+      <stop offset=".5" stop-color="#ffffff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#d6e8f3" stop-opacity=".85"/>
+    </linearGradient>
+    <linearGradient id="tapa" x1="0" x2="1">
+      <stop offset="0" stop-color="#b45309"/>
+      <stop offset=".45" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#92400e"/>
+    </linearGradient>
+    <linearGradient id="etiqueta" x1="0" x2="1">
+      <stop offset="0" stop-color="#1e0b4b"/>
+      <stop offset=".5" stop-color="#5b21b6"/>
+      <stop offset="1" stop-color="#1e0b4b"/>
+    </linearGradient>
+    <linearGradient id="oro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="panela" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c47a2c"/>
+      <stop offset="1" stop-color="#7c3f12"/>
+    </linearGradient>
+    <radialGradient id="limon" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f7fde0"/>
+      <stop offset=".75" stop-color="#c5e86c"/>
+      <stop offset="1" stop-color="#65a30d"/>
+    </radialGradient>
+    <filter id="sombra" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#3b1d05" flood-opacity=".28"/>
+    </filter>
+    <clipPath id="cuerpo">
+      <path d="M203 92 h74 v26 c0 18 44 34 50 72 v24 c-8 6 -8 14 0 20 v70 c-8 6 -8 14 0 20 v120 c0 16 -6 26 -18 30 c-10 4 -16 -2 -24 2 c-10 6 -30 6 -40 0 c-10 -4 -18 -4 -26 0 c-10 6 -30 6 -40 0 c-8 -4 -14 2 -24 -2 c-12 -4 -18 -14 -18 -30 v-120 c8 -6 8 -14 0 -20 v-70 c8 -6 8 -14 0 -20 v-24 c6 -38 50 -54 50 -72 z"/>
+    </clipPath>
+  </defs>
+
+  <!-- luz cálida de fondo -->
+  <ellipse cx="240" cy="270" rx="230" ry="250" fill="url(#halo)"/>
+  <!-- mesa -->
+  <ellipse cx="240" cy="512" rx="200" ry="22" fill="#3b1d05" opacity=".18"/>
+
+  <!-- bloque de panela -->
+  <g filter="url(#sombra)">
+    <path d="M58 438 l70 -18 l40 22 l-70 20 z" fill="#d9944a"/>
+    <path d="M58 438 l40 24 v40 l-40 -22 z" fill="url(#panela)"/>
+    <path d="M98 462 l70 -20 v40 l-70 20 z" fill="#8a4716"/>
+    <g fill="#f3c27a" opacity=".55"><circle cx="96" cy="436" r="2.4"/><circle cx="118" cy="444" r="1.8"/><circle cx="134" cy="432" r="2"/><circle cx="80" cy="440" r="1.6"/></g>
+  </g>
+
+  <!-- rodaja de limón -->
+  <g filter="url(#sombra)">
+    <ellipse cx="392" cy="474" rx="46" ry="26" fill="#4d7c0f"/>
+    <ellipse cx="392" cy="468" rx="43" ry="23" fill="url(#limon)"/>
+    <g stroke="#f7fde0" stroke-width="2.4" opacity=".9">
+      <line x1="392" y1="468" x2="392" y2="447"/><line x1="392" y1="468" x2="424" y2="460"/><line x1="392" y1="468" x2="360" y2="460"/>
+      <line x1="392" y1="468" x2="415" y2="484"/><line x1="392" y1="468" x2="369" y2="484"/>
+    </g>
+    <circle cx="392" cy="468" r="4" fill="#f7fde0"/>
+  </g>
+
+  <!-- botella -->
+  <g filter="url(#sombra)">
+    <!-- tapa -->
+    <rect x="196" y="38" width="88" height="44" rx="8" fill="url(#tapa)"/>
+    <g stroke="#7c2d12" stroke-opacity=".35" stroke-width="3">
+      <line x1="208" y1="44" x2="208" y2="76"/><line x1="220" y1="44" x2="220" y2="76"/><line x1="232" y1="44" x2="232" y2="76"/><line x1="244" y1="44" x2="244" y2="76"/>
+      <line x1="256" y1="44" x2="256" y2="76"/><line x1="268" y1="44" x2="268" y2="76"/>
+    </g>
+    <rect x="190" y="80" width="100" height="12" rx="5" fill="#f59e0b"/>
+    <!-- botella vacía arriba (plástico transparente) -->
+    <path d="M203 92 h74 v26 c0 18 44 34 50 72 v24 c-8 6 -8 14 0 20 v70 c-8 6 -8 14 0 20 v120 c0 16 -6 26 -18 30 c-10 4 -16 -2 -24 2 c-10 6 -30 6 -40 0 c-10 -4 -18 -4 -26 0 c-10 6 -30 6 -40 0 c-8 -4 -14 2 -24 -2 c-12 -4 -18 -14 -18 -30 v-120 c8 -6 8 -14 0 -20 v-70 c8 -6 8 -14 0 -20 v-24 c6 -38 50 -54 50 -72 z" fill="url(#vacio)"/>
+    <!-- panelada -->
+    <g clip-path="url(#cuerpo)">
+      <rect x="140" y="150" width="200" height="380" fill="url(#liquido)"/>
+      <ellipse cx="240" cy="150" rx="100" ry="7" fill="#f3b562" opacity=".8"/>
+      <!-- burbujitas -->
+      <g fill="#ffe2b0" opacity=".5">
+        <circle cx="190" cy="420" r="3"/><circle cx="206" cy="380" r="2"/><circle cx="286" cy="400" r="2.6"/><circle cx="270" cy="440" r="1.8"/>
+        <circle cx="226" cy="300" r="2.2"/><circle cx="294" cy="230" r="1.8"/><circle cx="184" cy="200" r="2"/>
+      </g>
+      <!-- brillo del plástico -->
+      <rect x="140" y="88" width="200" height="440" fill="url(#vidrio)"/>
+      <rect x="168" y="120" width="12" height="380" rx="6" fill="#fff" opacity=".38"/>
+      <rect x="296" y="170" width="6" height="320" rx="3" fill="#fff" opacity=".25"/>
+    </g>
+    <!-- anillos del cuello -->
+    <path d="M203 104 h74" stroke="#cfe3ef" stroke-width="3"/>
+    <!-- etiqueta -->
+    <path d="M153 252 h174 v76 h-174 z" fill="url(#etiqueta)"/>
+    <path d="M153 252 h174 v6 h-174 z M153 322 h174 v6 h-174 z" fill="url(#oro)"/>
+    <text x="240" y="292" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="34" fill="url(#oro)">Panelada</text>
+    <text x="240" y="313" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="11" letter-spacing="2.4" fill="#fde68a">EL GUINEO DULCE</text>
+    <!-- gotitas de frío -->
+    <g fill="#fff">
+      <ellipse cx="188" cy="360" rx="3" ry="4.5" opacity=".75"/><ellipse cx="300" cy="372" rx="2.6" ry="4" opacity=".7"/>
+      <ellipse cx="214" cy="410" rx="2.4" ry="3.6" opacity=".65"/><ellipse cx="282" cy="440" rx="3" ry="4.4" opacity=".7"/>
+      <ellipse cx="176" cy="226" rx="2.2" ry="3.4" opacity=".7"/><ellipse cx="304" cy="214" rx="2.6" ry="4" opacity=".65"/>
+      <ellipse cx="250" cy="456" rx="2" ry="3" opacity=".6"/><ellipse cx="196" cy="470" rx="2.4" ry="3.6" opacity=".6"/>
+    </g>
+  </g>
+
+  <!-- sello de regalo -->
+  <g transform="translate(372 120) rotate(12)">
+    <circle r="62" fill="#e11d48"/>
+    <circle r="54" fill="none" stroke="#fde68a" stroke-width="2.5" stroke-dasharray="5 5"/>
+    <text y="-12" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="14" fill="#fde68a" letter-spacing="1.5">DE REGALO</text>
+    <text y="12" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-weight="900" font-size="22" fill="#fff">GRATIS</text>
+    <text y="31" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="11" fill="#fff">con tu porción</text>
+  </g>
+</svg>
