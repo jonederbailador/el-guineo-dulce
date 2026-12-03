@@ -67,5 +67,10 @@ window.GUINEO_CONFIG = {
     {nombre: 'MSc. Jonathan Arana', rol: 'Docente tutor del proyecto', foto: 'img/equipo/jonathan-arana.jpg'},
   ],
   /* Redes sociales: { nombre: 'Instagram', url: 'https://instagram.com/tu_cuenta', icono: 'bi-instagram' } */
-  REDES: []
+  REDES: [],
+  /* Descargas de la app (sección «Llévanos contigo»). Vacío = el botón dice «Muy pronto». */
+  APP: {
+    ANDROID_APK: 'https://github.com/jonederbailador/el-guineo-dulce/releases/latest/download/El-Guineo-Dulce.apk',
+    WINDOWS_EXE: 'https://github.com/jonederbailador/el-guineo-dulce/releases/latest/download/El-Guineo-Dulce.exe'
+  }
 };
