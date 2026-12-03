@@ -366,3 +366,11 @@ html[data-tema="oscuro"] .regalo-mini, html[data-tema="oscuro"] .linea-regalo b 
 .btn-instalar:hover { color: #fff !important; }
 html.en-app #liInstalar, html.en-app #app { display: none !important; }
 html.en-apk .asis-oido, html.en-apk #asisMic { display: none !important; }
+
+/* sabores del catálogo: Chocolate · Higos · Arándanos */
+.sabores { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin: 0 0 1.6rem; }
+.sabores .sabor { border: 2px solid rgba(245,183,0,.55); background: transparent; color: inherit; font-weight: 700; padding: .5rem 1.1rem; border-radius: 999px; cursor: pointer; transition: transform .15s, background .15s, color .15s; }
+.sabores .sabor:hover { transform: translateY(-2px); background: rgba(245,183,0,.15); }
+.sabores .sabor.activo { background: #f5b700; border-color: #f5b700; color: #3b1d05; box-shadow: 0 6px 18px rgba(245,183,0,.35); }
+#miniProductos .sabores { margin-bottom: .9rem; gap: .4rem; }
+#miniProductos .sabores .sabor { padding: .3rem .75rem; font-size: .85rem; }
