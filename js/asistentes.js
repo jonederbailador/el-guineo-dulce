@@ -116,7 +116,7 @@
       ses.socket = await ai.live.connect({
         model: 'gemini-3.1-flash-live-preview',
         config: {responseModalities: [Modality.AUDIO], speechConfig: {voiceConfig: {prebuiltVoiceConfig: {voiceName: a.vozLive}}},
-          systemInstruction: {parts: [{text: a.persona + '\nTu voz es pulida, clara, cálida, natural y fluida, con excelente dicción y buen ritmo, como una locutora o locutor profesional.\nTu ÚNICA tarea es decir en voz alta, exactamente y completo, el texto que recibes entre <<< y >>>, con tu acento y tu estilo. Lee los precios como dinero (por ejemplo, «once dólares», «un dólar con veinticinco centavos») y los números de celular dígito por dígito. No agregues, no quites y no respondas nada más.'}]}},
+          systemInstruction: {parts: [{text: a.persona + '\nTu voz es pulida, clara, cálida, natural y fluida, con excelente dicción y un ritmo ágil y animado (sin hablar lento ni hacer pausas largas), como una locutora o locutor profesional.\nTu ÚNICA tarea es decir en voz alta, exactamente y completo, el texto que recibes entre <<< y >>>, con tu acento y tu estilo. Lee los precios como dinero (por ejemplo, «once dólares», «un dólar con veinticinco centavos») y los números de celular dígito por dígito. No agregues, no quites y no respondas nada más.'}]}},
         callbacks: {
           onmessage: m => { const sc = m.serverContent; if (!sc || !ses.actual) return;
             for (const p of (sc.modelTurn && sc.modelTurn.parts) || []) { const d = p.inlineData && p.inlineData.data; if (d) ses.actual.trozo(d); }
@@ -150,6 +150,14 @@
       setTimeout(() => { if (!empezo && ses.actual) { ses.actual = null; res(false); } }, 12000);
     });
   }
+  // las voces de Google (Chrome) y las naturales de Edge hablan pausado a velocidad 1: se les da más ritmo
+  function velocidad(a, v){
+    const nom = v ? v.name : '', base = a.voz.rate;
+    if (/google/i.test(nom)) return base * 1.2;
+    if (/natural|online|neural/i.test(nom)) return base * 1.12;
+    if (v && !v.localService) return base * 1.15; // voces de red del celular
+    return base * 1.05;
+  }
   let colaVoz = []; // Chrome a veces bota las frases de la memoria antes de terminarlas si no se guardan
   function hablarNavegador(a, texto, t){
     return new Promise(res => {
@@ -167,7 +175,7 @@
         colaVoz = partes.map(p => {
           const u = new SpeechSynthesisUtterance(p);
           if (v) { u.voice = v; u.lang = v.lang; } else u.lang = a.lang;
-          u.rate = a.voz.rate; u.pitch = pitch;
+          u.rate = velocidad(a, v); u.pitch = pitch;
           u.onstart = () => { if (t === turno) { falsoHabla = true; falsoT = performance.now(); } };
           u.onend = u.onerror = () => { if (t !== turno || --quedan <= 0) terminar(); };
           return u;
